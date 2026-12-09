@@ -35,7 +35,7 @@ public class TracksController : ControllerBase
     [OutputCache(PolicyName = "CatalogCache")]
     public async Task<ActionResult<IReadOnlyList<TrackResponseDto>>> GetAll(CancellationToken ct)
     {
-        var tracks = await _trackService.GetAllTracksAsync(ct);
+        var tracks = await _trackService.FetchAllTracksAsync(ct);
         return Ok(tracks);
     }
 

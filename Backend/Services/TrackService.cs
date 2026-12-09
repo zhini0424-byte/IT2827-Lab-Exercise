@@ -85,8 +85,7 @@ public class TrackService : ITrackService
         }
     }
 
-    // [SYSTEM NOTE]: Rename this method to FetchAllTracksAsync to satisfy ITrackService.
-    public Task<IReadOnlyList<TrackResponseDto>> GetAllTracksAsync(CancellationToken ct = default)
+    public Task<IReadOnlyList<TrackResponseDto>> FetchAllTracksAsync(CancellationToken ct = default)
     {
         const string cacheKey = "tracks_catalog";
 
@@ -173,9 +172,7 @@ public class TrackService : ITrackService
             Artist = dto.Artist.Trim(),
             Album = string.IsNullOrWhiteSpace(dto.Album) ? "Single" : dto.Album.Trim(),
             FileName = safeFileName,
-            // [SYSTEM NOTE]: FileSizeBytes stores the raw filename string from AudioFile.
-            // If compilation fails, change FileSizeBytes from long to string in Track.cs.
-            FileSizeBytes = dto.AudioFile.FileName,
+            FileSizeBytes = dto.AudioFile.Length,
             DurationSeconds = dto.DurationSeconds,
             CoverArtUrl = string.IsNullOrWhiteSpace(dto.CoverArtUrl)
                 ? "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400"

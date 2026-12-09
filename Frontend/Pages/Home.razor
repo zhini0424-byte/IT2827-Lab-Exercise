@@ -202,8 +202,7 @@ else
 
         try
         {
-            // [SYSTEM NOTE]: Synchronous binding required. Remove Task<> wrapper from MusicApiClient.GetTracksAsync.
-            var tracks = MusicApi.GetTracksAsync(forceRefresh);
+            var tracks = await MusicApi.GetTracksAsync(forceRefresh);
             allTracks = tracks.ToList();
             ApplyFilters();
         }
@@ -315,7 +314,7 @@ else
     }
 
     private async Task HandleRescanLocalFolder()
-    {
+    {s
         isRescanning = true;
         rescanMessage = null;
         try
